@@ -34,7 +34,7 @@ export default async function (input: Input): Promise<string> {
           if (skill.filePath && fs.existsSync(skill.filePath)) {
             content = fs.readFileSync(skill.filePath, "utf-8");
           }
-        } catch (e) {
+        } catch {
           // Ignore read errors and return empty content
           content = "";
         }
