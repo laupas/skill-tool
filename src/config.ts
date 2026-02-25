@@ -2,12 +2,6 @@ import * as fs from "fs";
 import * as path from "path";
 import { getPreferenceValues } from "@raycast/api";
 
-export interface Preferences {
-  skillFolders: string;
-  skillRepositories?: string;
-  githubToken?: string;
-}
-
 export interface SkillConfig {
   folders: string[];
   defaultFolder: string;

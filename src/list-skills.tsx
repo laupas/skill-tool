@@ -1,5 +1,4 @@
-import { List, ActionPanel, Action, showToast, Toast, confirmAlert, Alert } from "@raycast/api";
-import * as fs from "fs";
+import { List, ActionPanel, Action, showToast, Toast, confirmAlert, Alert, trash } from "@raycast/api";
 import * as path from "path";
 import { execSync } from "child_process";
 import { useEffect, useState } from "react";
@@ -74,7 +73,7 @@ export default function ListSkillsCommand() {
 
     const skillPath = path.dirname(skill.filePath);
     try {
-      fs.rmSync(skillPath, { recursive: true, force: true });
+      await trash(skillPath);
       await showToast({
         style: Toast.Style.Success,
         title: "Deleted",
@@ -126,7 +125,7 @@ export default function ListSkillsCommand() {
                   <Action
                     title="Open Skill Folder"
                     onAction={() => {
-                      execSync(`open "${skill.folder}"`);
+                      Action.ShowInFinder({ path: skill.folder });
                     }}
                   />
                   <Action
